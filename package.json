@@ -1,0 +1,53 @@
+{
+  "name": "@frontierrnd/fastnat",
+  "version": "1.0.0",
+  "description": "Sub-millisecond, zero-pretraining, script-blind monolingual naturalness scorer, C-score skelegram engine, conformal span localizer, and phonetic audio bridge compiled to WebAssembly.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frontierrnd/fastnat.git"
+  },
+  "homepage": "https://github.com/frontierrnd/fastnat#readme",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./wasm": "./dist/wasm/fastnat_wasm_bg.wasm"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build:wasm": "wasm-pack build crates/fastnat-wasm --target web --release --out-dir ../../dist/wasm --out-name fastnat_wasm && rm -f dist/wasm/.gitignore dist/wasm/package.json",
+    "build:ts": "tsc -p tsconfig.json",
+    "build": "npm run build:wasm && npm run build:ts",
+    "test:rust": "cargo test --workspace",
+    "test:js": "node --test js/test/fastnat.test.mjs",
+    "test": "npm run test:rust && npm run build && npm run test:js"
+  },
+  "keywords": [
+    "translation",
+    "naturalness",
+    "fluency",
+    "translationese",
+    "skelegrams",
+    "skip-grams",
+    "slor",
+    "phonetics",
+    "low-resource",
+    "wasm",
+    "nlp"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

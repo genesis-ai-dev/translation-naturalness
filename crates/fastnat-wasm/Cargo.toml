@@ -1,0 +1,19 @@
+[package]
+name = "fastnat-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "WebAssembly bindings for @frontierrnd/fastnat (FastNat v1.0)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+fastnat-core = { path = "../fastnat-core" }
+serde = { version = "1.0", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+wasm-bindgen = "0.2"
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-Oz", "--enable-bulk-memory", "--enable-nontrapping-float-to-int"]
