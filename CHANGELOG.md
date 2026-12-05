@@ -1,13 +1,18 @@
 # Changelog
 
-All notable changes to `@frontierrnd/fastnat` will be documented in this file.
+All notable changes to `@frontierrnd/translation-naturalness` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.1] - 2026-12-05
+
+### Changed
+- Updated `repository` and `homepage` metadata to `https://github.com/frontierrnd/translation-naturalness` and committed the `@frontierrnd/fastnat` → `@frontierrnd/translation-naturalness` package rename.
 
 ## [1.0.0] - 2026-12-03
 
 ### Added
-- **Initial Rust + WebAssembly release of `@frontierrnd/fastnat` (`FastNat v1.0`)** — zero-pretraining, script-blind, sub-millisecond monolingual naturalness scorer designed to pair with `@frontierrnd/translation-consistency` (`FastIso`):
+- **Initial Rust + WebAssembly release of `@frontierrnd/translation-naturalness` (`FastNat v1.0`)** — zero-pretraining, script-blind, sub-millisecond monolingual naturalness scorer designed to pair with `@frontierrnd/translation-consistency` (`FastIso`):
   - **Multi-Lens Naturalness Scoring (`score`, `scoreBatch`)**:
     - Interpolated Witten-Bell character 5-gram LM (`charWbLl`) + unigram-cancelled **SLOR** (`charSlor`) + two-sided **Typical-Set & UID** surprisal-contour scoring (`charTypicality`).
     - **Bayesian-shrunk C-score (`sPMI`) Skelegrams** over ordered word skip-grams (`d = 1..3`), including dispersion-weighted `sPMI` and **tail-risk `sPMI`** (prevents localized syntax/calque craters from being averaged away).

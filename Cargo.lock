@@ -72,7 +72,7 @@ checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
 
 [[package]]
 name = "fastnat-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "ahash",
  "postcard",
@@ -84,7 +84,7 @@ dependencies = [
 
 [[package]]
 name = "fastnat-wasm"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "fastnat-core",
  "serde",

@@ -1,12 +1,12 @@
 {
-  "name": "@frontierrnd/fastnat",
-  "version": "1.0.0",
+  "name": "@frontierrnd/translation-naturalness",
+  "version": "1.0.1",
   "description": "Sub-millisecond, zero-pretraining, script-blind monolingual naturalness scorer, C-score skelegram engine, conformal span localizer, and phonetic audio bridge compiled to WebAssembly.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/frontierrnd/fastnat.git"
+    "url": "https://github.com/frontierrnd/translation-naturalness.git"
   },
-  "homepage": "https://github.com/frontierrnd/fastnat#readme",
+  "homepage": "https://github.com/frontierrnd/translation-naturalness#readme",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

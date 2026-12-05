@@ -1,8 +1,8 @@
-# `@frontierrnd/fastnat`
+# `@frontierrnd/translation-naturalness`
 
 Sub-millisecond, zero-pretraining, script-blind **monolingual naturalness scorer, C-score skelegram engine, trust-calibrated span localizer, and phonetic audio bridge** compiled to WebAssembly.
 
-`@frontierrnd/fastnat` is the target-language counterpart to [`@frontierrnd/translation-consistency`](https://www.npmjs.com/package/@frontierrnd/translation-consistency) (`FastIso`):
+`@frontierrnd/translation-naturalness` is the target-language counterpart to [`@frontierrnd/translation-consistency`](https://www.npmjs.com/package/@frontierrnd/translation-consistency) (`FastIso`):
 - **`FastIso`** measures *vertical consistency* (source + project expert standard → draft).
 - **`FastNat`** measures *horizontal naturalness* (wild target-language monolingual text or phonetically transcribed audio → draft).
 
@@ -11,13 +11,13 @@ Works across all 7,000+ languages and scripts with zero pretrained neural weight
 ## Install
 
 ```bash
-npm install @frontierrnd/fastnat
+npm install @frontierrnd/translation-naturalness
 ```
 
 ## Quick Start
 
 ```ts
-import { createScorer, deserializeScorer } from "@frontierrnd/fastnat";
+import { createScorer, deserializeScorer } from "@frontierrnd/translation-naturalness";
 
 // Fit on any target-language monolingual corpus (no source text needed)
 const scorer = await createScorer(monolingualLines);
@@ -46,7 +46,7 @@ const restored = await deserializeScorer(bytes);
 If your target-language monolingual corpus is raw audio transcribed with a universal phone recognizer (e.g., POWSM or Allosaurus):
 
 ```ts
-import { createScorer, learnCalibratedG2P } from "@frontierrnd/fastnat";
+import { createScorer, learnCalibratedG2P } from "@frontierrnd/translation-naturalness";
 
 // Option A: Zero-audio-alignment Articulatory Sound Classes (SCA)
 const scaScorer = await createScorer(audioIpaLines, { mode: "phonetic_sca" });
@@ -63,8 +63,8 @@ const score = audioScorer.score(writtenDraft);
 ## Cloudflare Workers / Custom Runtimes
 
 ```ts
-import wasm from "@frontierrnd/fastnat/wasm";
-import { initWasm, createScorer } from "@frontierrnd/fastnat";
+import wasm from "@frontierrnd/translation-naturalness/wasm";
+import { initWasm, createScorer } from "@frontierrnd/translation-naturalness";
 
 await initWasm(wasm);
 const scorer = await createScorer(monolingualLines);
