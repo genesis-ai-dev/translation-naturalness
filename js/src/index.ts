@@ -2,6 +2,11 @@ import { initWasm, type WasmInitInput } from "./wasm-loader.js";
 import type { WasmFastNat } from "./wasm/fastnat_wasm.js";
 
 export { initWasm, type WasmInitInput };
+export {
+  createOrderProfile,
+  type OrderOptions,
+  type OrderReview,
+} from "./order.js";
 
 /** Current default engine version resolved by `"latest"`. */
 export const LATEST_VERSION = "1.0.0" as const;

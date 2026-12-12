@@ -8,6 +8,47 @@ Sub-millisecond, zero-pretraining, script-blind **monolingual naturalness scorer
 
 Works across all 7,000+ languages and scripts with zero pretrained neural weights, zero GPU, and zero runtime dependencies.
 
+## Review word order with a monolingual corpus
+
+This optional JavaScript profile needs no source, translation reference or
+WASM. Use comparable, mostly clean lines with spaces between words.
+
+```js
+import { createOrderProfile } from "@frontierrnd/translation-naturalness";
+
+const profile = createOrderProfile(corpus, { seed: 42 });
+const result = profile.review(draft);
+if (result.status === "review" && result.proposal) {
+  const { start, end, replacement } = result.proposal;
+  console.log(draft.slice(start, end), replacement, result.tailP);
+}
+```
+
+Fit once and reuse. Keep evaluated lines out of the corpus. The profile
+deduplicates normalized lines and reserves disjoint random subsets.
+It uses up to 128 lines to tune whole-word, word/fragment and fragment
+weights against synthetic swaps. Inspect `profile.calibration` or use
+`weighting: "fixed"` for weights of 1, 2 and 1.
+
+The score compares observed boundary counts with chance co-occurrence.
+Fragments span one to three characters at word edges. The profile tries
+adjacent swaps across whitespace only. It skips tokens containing digits.
+Offsets use JavaScript UTF-16 indices with an exclusive end. A proposal
+preserves the original spelling and intervening whitespace.
+
+- `tailP` ranks the best gain against the largest gain per intact calibration
+  line. The rank includes the query and counts ties conservatively.
+  It describes this corpus and assumes comparable lengths and style.
+- `review` requires a proposal with `tailP <= 0.01`. You need at least
+  99 usable calibration lines to reach this cutoff. Aim for 1,000 distinct
+  corpus lines. Inspect suggestions before you edit.
+- `uncertain` includes weak proposals and cases with no improvement.
+  `insufficient_data` returns null scores for fewer than 19 calibration lines,
+  fewer than 12 tuning trials, no useful signal or no informative legal swap.
+- Compare `orderScore` only across versions of the same text. This API
+  leaves FastNat totals and serialized WASM models unchanged. It cannot
+  assess order in text without word boundaries.
+
 ## Install
 
 ```bash

@@ -3,6 +3,7 @@ import { performance } from "node:perf_hooks";
 import test from "node:test";
 import {
   LATEST_VERSION,
+  createOrderProfile,
   applyG2P,
   chrfPP,
   createScorer,
@@ -149,4 +150,43 @@ test("Phonetic SCA, 30-line calibrated G2P bridge, and chrF++", async () => {
 test("Rejects invalid version or too-small corpus cleanly", async () => {
   await assert.rejects(() => createScorer(CORPUS, { version: "9.9.9" }));
   await assert.rejects(() => createScorer(["only one line"]));
+});
+
+test("createOrderProfile returns insufficient_data for tiny samples", () => {
+  const profile = createOrderProfile([
+    "The quick brown fox jumps over the lazy dog.",
+    "Pack my box with five dozen liquor jugs.",
+    "How vexingly quick daft zebras jump!",
+  ]);
+  const review = profile.review(
+    "The quick brown fox jumps over the lazy dog.",
+  );
+  assert.equal(review.status, "insufficient_data");
+  assert.equal(review.proposal, null);
+  assert.equal(review.tailP, null);
+  assert.equal(review.orderScore, null);
+});
+
+test("order review uses held-out maxima and preserves Unicode offsets and gaps", () => {
+  const corpus = Array.from(
+    { length: 1000 },
+    (_, i) => "ma ze do tu ra " + i,
+  );
+  const profile = createOrderProfile([...corpus, ...corpus]);
+  const text = "🌧 ma ze tu  do ra";
+  const review = profile.review(text);
+  assert.equal(profile.calibration.fitLines, 673);
+  assert.equal(profile.calibration.calibrationLines, 199);
+  assert.equal(review.status, "review");
+  assert.equal(review.tailP, 1 / 200);
+  const { start, end, replacement } = review.proposal;
+  assert.equal(
+    text.slice(0, start) + replacement + text.slice(end),
+    "🌧 ma ze do  tu ra",
+  );
+  assert.deepEqual(createOrderProfile(corpus).review(text), review);
+  assert.equal(profile.review("ma ze do tu ra").proposal, null);
+  for (const row of ["do, tu", "tu 3 do", "😀", "do do", "火水木"]) {
+    assert.equal(profile.review(row).status, "insufficient_data");
+  }
 });
