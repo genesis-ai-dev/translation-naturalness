@@ -9,7 +9,7 @@ resolver = "2"
 version = "1.0.1"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/frontierrnd/translation-naturalness"
+repository = "https://github.com/genesis-ai-dev/translation-naturalness"
 
 [profile.release]
 opt-level = "z"

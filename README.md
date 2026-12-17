@@ -124,6 +124,15 @@ const scorer = await createScorer(monolingualLines);
   - `Anglish (grc→ang, N=64)`: **`0.0%` Clean FPR**, **`0.0%` Deletion Cascade**, **`98.2%` Span Precision**, `76.1%` Exact Hit, `90.1%` PairDrop.
   - 8-Typology Macro Avg (`ukr, hin, ckb, aii, qve, esk, tgl, vid` at `N=2000`): **`0.6%` Clean FPR** (7/8 languages at `0.0%`), **`0.0%` Deletion Cascade** across all 8 languages, **`96.7%` Span Precision**, **`64.3%` Exact Hit**, **`94.9%` PairDrop**.
 
+## Releasing
+
+Pushes to `main` trigger [`.github/workflows/release.yml`](.github/workflows/release.yml), which only publishes and tags when the version in `package.json` is incremented past npm and has no premature git tag:
+
+1. Bump the version in `package.json`, `package-lock.json`, and `Cargo.toml` (when Rust crates change), and add a `## [X.Y.Z]` section to `CHANGELOG.md`.
+2. Push to `main`. GitHub Actions runs `scripts/release-check.mjs`, executes `npm test` and `npm pack --dry-run`, publishes to npm via OIDC Trusted Publishing (`--provenance --access public`), and **only after `npm publish` succeeds** creates/pushes tag `vX.Y.Z` and the GitHub Release.
+3. One-time setup on npmjs.com (**Package Settings -> Trusted Publisher -> GitHub Actions**): Organization/Owner `genesis-ai-dev`, Repository `translation-naturalness`, Workflow filename `release.yml`.
+4. Local 2FA fallback (same publish-before-tag guarantee): run `npm run release -- --dry-run` or `npm run release`.
+
 ## License
 
 MIT
